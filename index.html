@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maaş ve Bütçe Takibi</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: Arial, sans-serif;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bütçe Takibim</h1>
+  <p>Kalan Bakiye: <strong id="bakiye">0</strong> TL</p>
+
+  <input type="number" id="tutarGiris" placeholder="Tutar gir (örn: 1500)">
+  <button id="gelirBtn">Gelir / Maaş Ekle</button>
+  <button id="giderBtn">Gider Ekle</button>
+<script>
+    // 1. Sayfa açılınca kayıtlı bakiyeyi oku ve ekrana yaz
+    const bakiyeMetni = document.getElementById("bakiye");
+    const kayitliBakiye = localStorage.getItem("bakiyeKaydi");
+    let bakiye = kayitliBakiye !== null ? Number(kayitliBakiye) : 0;
+    bakiyeMetni.textContent = bakiye;
+
+    // 2. HTML elemanlarını yakala
+    const tutarGiris = document.getElementById("tutarGiris");
+    const gelirButonu = document.getElementById("gelirBtn");
+    const giderButonu = document.getElementById("giderBtn");
+
+    // 3. Gelir ekleme (800 ve üzeri)
+    gelirButonu.addEventListener("click", function () {
+      const tutar = Number(tutarGiris.value);
+
+      if (tutar >= 800) {
+        bakiye += tutar;
+        bakiyeMetni.textContent = bakiye;
+        localStorage.setItem("bakiyeKaydi", bakiye);
+        tutarGiris.value = "";
+      } else {
+        alert("En az 800 lira girmeniz lazım");
+      }
+    });
+
+    // 4. Gider düşme
+    giderButonu.addEventListener("click", function () {
+      const gider = Number(tutarGiris.value);
+
+      if (gider > 0 && gider <= bakiye) {
+        bakiye -= gider;
+        bakiyeMetni.textContent = bakiye;
+        localStorage.setItem("bakiyeKaydi", bakiye);
+        tutarGiris.value = "";
+      } else if (gider > bakiye) {
+        alert("Bakiyeniz yetersiz!");
+      } else {
+        alert("Geçerli bir gider tutarı girin!");
+      }
+    });
+</script>
+</body>
+  </html>
+  
